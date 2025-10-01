@@ -1,0 +1,123 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nuevo Libro</h5>
+        <button type="button" class="btn-close" (click)="cerrar()"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <form [formGroup]="libroForm" (ngSubmit)="guardar()">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="titulo" class="form-label">Título</label>
+              <input
+                type="text"
+                class="form-control"
+                id="titulo"
+                formControlName="titulo"
+                placeholder="Ingrese el título"
+                [class.is-invalid]="titulo?.invalid && titulo?.touched">
+
+              <div class="invalid-feedback" *ngIf="titulo?.invalid && titulo?.touched">
+                <div *ngIf="titulo?.errors?.['required']">El título es requerido</div>
+                <div *ngIf="titulo?.errors?.['minlength']">El título debe tener al menos 3 caracteres</div>
+                <div *ngIf="titulo?.errors?.['maxlength']">El título no puede exceder 200 caracteres</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="isbn" class="form-label">ISBN</label>
+              <input
+                type="text"
+                class="form-control"
+                id="isbn"
+                formControlName="isbn"
+                placeholder="Ingrese el ISBN">
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="autor" class="form-label">Autor</label>
+              <input
+                type="text"
+                class="form-control"
+                id="autor"
+                formControlName="autor"
+                placeholder="Ingrese el autor"
+                [class.is-invalid]="autor?.invalid && autor?.touched">
+
+              <div class="invalid-feedback" *ngIf="autor?.invalid && autor?.touched">
+                <div *ngIf="autor?.errors?.['required']">El autor es requerido</div>
+                <div *ngIf="autor?.errors?.['minlength']">El autor debe tener al menos 3 caracteres</div>
+                <div *ngIf="autor?.errors?.['maxlength']">El autor no puede exceder 100 caracteres</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="editorial" class="form-label">Editorial</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editorial"
+                formControlName="editorial"
+                placeholder="Ingrese la editorial"
+                [class.is-invalid]="editorial?.invalid && editorial?.touched">
+
+              <div class="invalid-feedback" *ngIf="editorial?.invalid && editorial?.touched">
+                <div *ngIf="editorial?.errors?.['required']">La editorial es requerida</div>
+                <div *ngIf="editorial?.errors?.['minlength']">La editorial debe tener al menos 3 caracteres</div>
+                <div *ngIf="editorial?.errors?.['maxlength']">La editorial no puede exceder 100 caracteres</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="fechaPublicacion" class="form-label">Fecha de Publicación</label>
+              <input
+                type="date"
+                class="form-control"
+                id="fechaPublicacion"
+                formControlName="fechaPublicacion"
+                [class.is-invalid]="fechaPublicacion?.invalid && fechaPublicacion?.touched">
+
+              <div class="invalid-feedback" *ngIf="fechaPublicacion?.invalid && fechaPublicacion?.touched">
+                <div *ngIf="fechaPublicacion?.errors?.['required']">La fecha de publicación es requerida</div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <label for="categoria" class="form-label">Categoría</label>
+              <select
+                class="form-select"
+                id="categoria"
+                formControlName="categoriaId"
+                [class.is-invalid]="categoriaId?.invalid && categoriaId?.touched">
+                <option value="">Seleccione una categoría</option>
+                <option *ngFor="let cat of categorias" [value]="cat.id">{{ cat.nombre }}</option>
+              </select>
+
+              <div class="invalid-feedback" *ngIf="categoriaId?.invalid && categoriaId?.touched">
+                <div *ngIf="categoriaId?.errors?.['required']">La categoría es requerida</div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrar()" [disabled]="guardando">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="guardando || libroForm.invalid">
+          <span *ngIf="guardando" class="spinner-border spinner-border-sm me-2"></span>
+          {{ guardando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<nav class="navbar navbar-expand-lg" *ngIf="user$ | async as user">
+  <div class="container-fluid">
+    <img src="imagenes/biblioteca.ico" alt="Biblioteca" width="60" height="60">
+    <a class="navbar-brand" href="#">Biblioteca</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item" *ngIf="user.roles.includes('ROLE_EMPLEADO') || user.roles.includes('ROLE_ADMINISTRADOR')">
+          <a class="nav-link" routerLink="/libros" routerLinkActive="active">Listado de libros</a>
+        </li>
+        <li class="nav-item" *ngIf="user.roles.includes('ROLE_ADMINISTRADOR')">
+          <a class="nav-link" routerLink="/categorias" routerLinkActive="active">Listado de categorías</a>
+        </li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item d-flex align-items-center me-2">
+          <span class="navbar-text">Hola, {{ user.nombre }}</span>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-logout" (click)="logout()">Logout</button>
+
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

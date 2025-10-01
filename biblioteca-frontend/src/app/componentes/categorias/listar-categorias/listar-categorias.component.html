@@ -1,0 +1,89 @@
+<div class="container mt-4">
+  <h2>Listado de Categorías</h2>
+
+  <div class="toolbar mb-3">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <div class="input-group">
+          <span class="input-group-text">Buscar</span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar por ID o nombre..."
+            [(ngModel)]="textoBusqueda"
+            (input)="buscar()">
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            *ngIf="textoBusqueda"
+            (click)="textoBusqueda = ''; buscar()">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-end">
+        <button class="btn btn-primary" (click)="crearCategoria()">
+          Nueva Categoría
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    Cargando categorías...
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <table class="table table-striped table-hover" *ngIf="!cargando && categoriasFiltradas.length > 0">
+    <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">ID</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let categoria of categoriasFiltradas; let i = index">
+      <th scope="row">{{ i + 1 }}</th>
+      <td>{{ categoria.id }}</td>
+      <td>{{ categoria.nombre }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary me-2" (click)="modificarCategoria(categoria)">Editar</button>
+        <button class="btn btn-sm btn-danger" (click)="eliminarCategoria(categoria.id)">Eliminar</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!cargando && categoriasFiltradas.length === 0 && !textoBusqueda" class="alert alert-warning">
+    No hay categorías registradas.
+  </div>
+
+  <div *ngIf="!cargando && categoriasFiltradas.length === 0 && textoBusqueda" class="alert alert-info">
+    No se encontraron categorías que coincidan con "<strong>{{ textoBusqueda }}</strong>".
+  </div>
+</div>
+
+<!-- con esto lanzamos el modal para crear una categoria} -->
+<app-crear-categoria
+  *ngIf="mostrarModal"
+  (categoriaCreada)="onCategoriaCreada()"
+  (cerrarModal)="cerrarModal()">
+</app-crear-categoria>
+
+<!-- con esto lanzamos el modal para modificar -->
+<app-modificar-categoria
+  *ngIf="mostrarModalModificar && categoriaSeleccionada"
+  [categoria]="categoriaSeleccionada"
+  (categoriaModificada)="onCategoriaModificada()"
+  (cerrarModal)="cerrarModal()">
+</app-modificar-categoria>

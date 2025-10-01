@@ -1,0 +1,43 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nueva Categoría</h5>
+        <button type="button" class="btn-close" (click)="cerrar()"></button>
+      </div>
+      <div class="modal-body">
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <form [formGroup]="categoriaForm" (ngSubmit)="guardar()">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre de la categoría</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nombre"
+              formControlName="nombre"
+              placeholder="Ingrese el nombre"
+              [class.is-invalid]="nombre?.invalid && nombre?.touched">
+
+            <div class="invalid-feedback" *ngIf="nombre?.invalid && nombre?.touched">
+              <div *ngIf="nombre?.errors?.['required']">El nombre es requerido</div>
+              <div *ngIf="nombre?.errors?.['minlength']">El nombre debe tener al menos 3 caracteres</div>
+              <div *ngIf="nombre?.errors?.['maxlength']">El nombre no puede exceder 100 caracteres</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="cerrar()" [disabled]="guardando">
+          Cancelar
+        </button>
+        <button type="button" class="btn btn-primary" (click)="guardar()" [disabled]="guardando || categoriaForm.invalid">
+          <span *ngIf="guardando" class="spinner-border spinner-border-sm me-2"></span>
+          {{ guardando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+@import 'variables';
+
+.navbar {
+  background-color: $color-secundario;
+
+  .navbar-brand,
+  .nav-link {
+    color: $color-principal;
+  }
+
+  .btn-logout {
+    background-color: $color-principal;
+    color: $color-texto;
+    border: none;
+    font-weight: bold;
+
+    &:hover {
+      background-color: darken($color-principal, 10%);
+      color: $color-texto;
+    }
+  }
+}
+
+.navbar-brand {
+  font-size: 35px;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-item {
+  font-size: 20px;
+}

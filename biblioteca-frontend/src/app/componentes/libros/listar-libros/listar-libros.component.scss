@@ -1,0 +1,40 @@
+@import 'variables';
+
+.container {
+  margin-top: 32px;
+
+  h2 {
+    color: $color-principal;
+    margin-bottom: 24px;
+  }
+
+  .toolbar {
+    background-color: $color-fondo-barra-titulo;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+
+    .input-group {
+      .input-group-text {
+        background-color: white;
+      }
+    }
+  }
+
+  .table {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    thead {
+      background-color: $color-principal;
+      color: white;
+    }
+
+    tbody tr {
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: lighten($color-principal, 45%);
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+<div class="container mt-4">
+  <h2>Listado de Libros</h2>
+
+  <div class="toolbar mb-3">
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <div class="input-group">
+          <span class="input-group-text">Buscar</span>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Buscar por título, autor, ISBN o editorial..."
+            [(ngModel)]="textoBusqueda"
+            (input)="buscar()">
+          <button
+            class="btn btn-outline-secondary"
+            type="button"
+            *ngIf="textoBusqueda"
+            (click)="textoBusqueda = ''; buscar()">
+            Limpiar
+          </button>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-end">
+        <button class="btn btn-primary" (click)="crearLibro()">
+          Nuevo Libro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="alert alert-info">
+    <div class="spinner-border spinner-border-sm me-2" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    Cargando libros...
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger alert-dismissible fade show" role="alert">
+    {{ error }}
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+
+  <table class="table table-striped table-hover" *ngIf="!cargando && librosFiltrados.length > 0">
+    <thead class="table-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">ID</th>
+      <th scope="col">Título</th>
+      <th scope="col">Autor</th>
+      <th scope="col">ISBN</th>
+      <th scope="col">Editorial</th>
+      <th scope="col">Fecha Pub.</th>
+      <th scope="col">Categoría</th>
+      <th scope="col">Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let libro of librosFiltrados; let i = index">
+      <th scope="row">{{ i + 1 }}</th>
+      <td>{{ libro.id }}</td>
+      <td>{{ libro.titulo }}</td>
+      <td>{{ libro.autor }}</td>
+      <td>{{ libro.isbn }}</td>
+      <td>{{ libro.editorial }}</td>
+      <td>{{ libro.fechaPublicacion | date:'dd/MM/yyyy' }}</td>
+      <td>{{ libro.categoria.nombre }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary me-2" (click)="modificarLibro(libro)">Editar</button>
+        <button class="btn btn-sm btn-danger" (click)="eliminarLibro(libro.id)">Eliminar</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!cargando && librosFiltrados.length === 0 && !textoBusqueda" class="alert alert-warning">
+    No hay libros registrados.
+  </div>
+
+  <div *ngIf="!cargando && librosFiltrados.length === 0 && textoBusqueda" class="alert alert-info">
+    No se encontraron libros que coincidan con "<strong>{{ textoBusqueda }}</strong>".
+  </div>
+</div>
+
+<!-- Modal Crear -->
+<app-crear-libro
+  *ngIf="mostrarModal"
+  (libroCreado)="onLibroCreado()"
+  (cerrarModal)="cerrarModal()">
+</app-crear-libro>
+
+<!-- Modal Modificar -->
+<app-modificar-libro
+  *ngIf="mostrarModalModificar && libroSeleccionado"
+  [libro]="libroSeleccionado"
+  (libroModificado)="onLibroModificado()"
+  (cerrarModal)="cerrarModal()">
+</app-modificar-libro>
